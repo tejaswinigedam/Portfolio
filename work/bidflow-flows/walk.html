@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidflow: walkthrough</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="understand.css">
+</head>
+<body>
+<div id="fit"><div id="stage"></div></div>
+<div class="ctl"><p id="cap" aria-live="polite"></p><button id="back">Back</button><button id="play">Play</button><button id="next">Next</button></div>
+<script src="understand.js"></script>
+<script src="rest.js"></script>
+<script>
+let i=0,timer;
+const $=id=>document.getElementById(id), n_=cfg.caps.length;
+function show(n){i=(n+n_)%n_;$('stage').innerHTML=cfg.screens[i];$('cap').textContent=`${i+1}/${n_} · ${cfg.caps[i]}`;
+ const t=document.querySelector('[data-t]');if(t)t.classList.add('hit')}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Play'}
+$('next').onclick=()=>{stop();show(i+1)};$('back').onclick=()=>{stop();show(i-1)};
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Pause';timer=setInterval(()=>show(i+1),2800)};
+function size(){const f=$('fit'),k=f.clientWidth/1200;$('stage').style.transform=`scale(${k})`;f.style.height=720*k+'px';
+ if(parent!==window)parent.postMessage({flowHeight:Math.ceil(720*k)+60},'*');else document.body.style.overflow='auto'}
+addEventListener('resize',size);addEventListener('message',e=>{if(e.data==='size')size()});show(0);size();
+</script>
+</body>
+</html>

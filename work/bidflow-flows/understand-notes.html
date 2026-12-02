@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidflow: eligibility design decisions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Serif&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="understand.css">
+<style>
+#fit{border:0;border-radius:0;background:none}
+#stage{height:2250px}
+.abs{position:absolute}
+.title{position:absolute;left:0;font:400 40px/1.1 "Instrument Serif",Georgia,serif}
+.plain{position:absolute;font-size:19px;line-height:1.45;color:#4a4953}.plain b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.yes{color:#1d7a3a}.no{color:#a8431f}
+.frame{position:absolute;overflow:hidden;border:1px solid #e2e1ea;border-radius:14px;box-shadow:0 10px 30px rgba(40,30,80,.08);background:#fff}
+.frame>.app{transform-origin:0 0}
+.note{position:absolute;font:500 23px/1.12 "Caveat","Segoe Print",cursive;color:#1d3f8f}.note b{display:block;font-size:27px}
+svg.lines{position:absolute;left:0;top:0;fill:none;stroke:#1d3f8f;stroke-width:1.6;stroke-linecap:round;pointer-events:none}
+.mock{position:absolute;inset:0;padding:30px 36px;font-size:15px}.mock p{margin-top:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage"></div></div>
+<script src="understand.js"></script>
+<script>
+const frame=(y,x,k,h)=>`<div class="frame" style="left:${x}px;top:${y}px;width:${1200*k}px;height:${720*k}px">${h.replace('class="app"',`class="app" style="transform:scale(${k})"`).replace(/ data-t/g,'')}</div>`;
+const note=(x,y,w,t,b)=>`<div class="note" style="left:${x}px;top:${y}px;width:${w}px"><b>${t}</b>${b}</div>`;
+// main screen at x=200, y=190, scale .667 (800 x 480)
+const main=`<p class="title" style="top:0">Eligibility: the decisions behind the screen</p>${frame(190,200,2/3,elig(3))}
+${note(0,200,180,'1. Tabs, one tender','Summary, eligibility and documents stay under the same header.')}
+${note(0,400,180,'2. Formula to rupees','"1.5 × bid value" is worked out, so nobody does the sum by hand.')}
+${note(0,590,180,'3. Letters to source','A and B tie each criterion to its clause.')}
+${note(1020,200,180,'4. Verdict per criterion','"Meets" or "Not checked", readable at a glance.')}
+${note(1020,380,180,'5. Clause beside it','The wording decides disputes, so it stays visible.')}
+${note(260,700,260,'6. Any one route','Three options laid out as rows, because "or" is easy to misread in a paragraph.')}
+${note(580,700,260,'7. A person confirms','The system calculates amounts. The team says whether it can prove them.')}
+${note(900,700,260,'8. Rejection traps','Conditions that disqualify a bid are called out in amber.')}
+<svg class="lines" width="1200" height="860"><path d="M150 195 Q190 175 275 285"/><path d="M165 405 Q200 385 270 395"/><path d="M160 595 Q230 590 262 450"/><path d="M1015 215 Q900 170 598 345"/><path d="M1015 395 Q990 385 950 400"/><path d="M380 695 Q360 640 300 565"/><path d="M660 695 Q660 620 575 530"/><path d="M960 695 Q760 640 400 622"/></svg>`;
+const optA=`<div class="mock"><b style="font-size:18px;color:#1c0f4d">AI summary of TenderForm.pdf</b><p>This tender is for manning enquiry offices at 21 stations for 36 months, valued at about Rs. 11.25 Cr. Bidders need turnover of at least 1.5 times the bid value, and one similar order of 80%, two of 50% or three of 40%.</p><p>An EMD of Rs. 7,12,500 applies, with exemption as per GeM conditions. GST, EPF, ESIC, PAN and labour registration are mandatory, along with several undertakings. A 5% performance guarantee is required.</p></div>`;
+const optB=`<div class="mock" style="display:grid;grid-template-columns:330px 1fr;gap:24px"><div style="overflow:hidden;border:1px solid #e4e4ee"><img src="tender-p3.jpg" alt="" style="width:100%"></div><div><b style="font-size:18px;color:#1c0f4d">Found in this document</b>${['Mandatory documents · page 3','Work experience · page 3','Financial turnover · page 3','EMD and guarantee · page 1'].map(x=>`<p style="border-bottom:1px solid #eee;padding-bottom:10px">${x}</p>`).join('')}</div></div>`;
+const option=(y,name,body,good,bad)=>`<p class="title" style="top:${y}px;font-size:32px">${name}</p><div class="frame" style="left:0;top:${y+50}px;width:740px;height:430px">${body}</div><div class="plain" style="left:790px;top:${y+120}px;width:380px"><b class="yes">What worked</b>${good}</div><div class="plain" style="left:790px;top:${y+260}px;width:380px"><b class="no">Why not</b>${bad}</div>`;
+document.getElementById('stage').innerHTML=main
++`<p class="title" style="top:900px">Layout options we explored</p><p class="plain" style="left:0;top:960px;width:900px">The question: how should a long tender be turned into something a bid manager can act on? Options A and B were not chosen. The selected design is the annotated screen above.</p>`
++option(1070,'Option A: A written AI summary',optA,'Quick to read and gives the gist of the tender.','Numbers hide in sentences, nothing can be checked off, and the source is unclear.')
++option(1620,'Option B: The document with an index',optB,'The original wording is always in front of the reader.','The reader still has to read each clause and do the calculations.')
++`<p class="title" style="top:2180px;font-size:32px"><span class="yes">Selected:</span> structured tabs with computed criteria and the source beside them</p>`;
+function size(){const f=document.getElementById('fit'),k=Math.min(1,f.clientWidth/1200);document.getElementById('stage').style.transform=`scale(${k})`;f.style.height=2250*k+'px';
+ if(parent!==window)parent.postMessage({flowHeight:Math.ceil(2250*k)},'*');else document.body.style.overflow='auto'}
+addEventListener('resize',size);addEventListener('message',e=>{if(e.data==='size')size()});size();
+</script>
+</body>
+</html>

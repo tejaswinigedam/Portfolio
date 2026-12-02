@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidflow: design decisions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Serif&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="understand.css">
+<style>
+#fit{border:0;border-radius:0;background:none}
+#stage{height:2110px}
+.title{position:absolute;left:0;font:400 40px/1.1 "Instrument Serif",Georgia,serif}
+.plain{position:absolute;font-size:19px;line-height:1.45;color:#4a4953}.plain b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.yes{color:#1d7a3a}.no{color:#a8431f}
+.frame{position:absolute;overflow:hidden;border:1px solid #e2e1ea;border-radius:14px;box-shadow:0 10px 30px rgba(40,30,80,.08);background:#fff}
+.frame>.app{transform-origin:0 0}
+.note{position:absolute;width:180px;font:500 23px/1.12 "Caveat","Segoe Print",cursive;color:#1d3f8f}.note b{display:block;font-size:27px}
+svg.lines{position:absolute;left:0;top:0;fill:none;stroke:#1d3f8f;stroke-width:1.6;stroke-linecap:round;pointer-events:none}
+.mock{position:absolute;inset:0;padding:30px 36px;font-size:15px}.mock p{margin-top:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage"></div></div>
+<script src="understand.js"></script>
+<script src="rest.js"></script>
+<script>
+const H=2110, stage=document.getElementById('stage');
+const frame=`<div class="frame" id="main" style="left:200px;top:190px;width:800px;height:480px">${cfg.shot.replace('class="app"','class="app" style="transform:scale(.6667)"').replace(/ data-t/g,'')}</div>`;
+const spots=[[0,200],[1020,200],[0,470],[1020,470]];
+const notes=cfg.notes.map(([t,b],i)=>`<div class="note" id="n${i+1}" style="left:${spots[i][0]}px;top:${spots[i][1]}px"><b>${i+1}. ${t}</b>${b}</div>`).join('');
+const option=(y,letter,[name,body,good,bad])=>`<p class="title" style="top:${y}px;font-size:32px">Option ${letter}: ${name}</p><div class="frame" style="left:0;top:${y+50}px;width:740px;height:430px">${body}</div><div class="plain" style="left:790px;top:${y+120}px;width:380px"><b class="yes">What worked</b>${good}</div><div class="plain" style="left:790px;top:${y+260}px;width:380px"><b class="no">Why not</b>${bad}</div>`;
+stage.innerHTML=`<p class="title" style="top:0">${cfg.title}</p>${frame}${notes}<svg class="lines" width="1200" height="800"></svg>
+<p class="title" style="top:760px">Layout options we explored</p><p class="plain" style="left:0;top:820px;width:900px">Options A and B were not chosen. The selected design is the annotated screen above.</p>`
++option(920,'A',cfg.a)+option(1480,'B',cfg.b)+`<p class="title" style="top:2040px;font-size:32px"><span class="yes">Selected:</span> the screen annotated above</p>`;
+// Arrows run from each note to the element carrying the same data-n.
+function arrows(){stage.style.transform='none';const o=stage.getBoundingClientRect();
+ // Notes sit on the side nearest their target, then top to bottom.
+ const found=cfg.notes.map((_,i)=>{const e=stage.querySelector(`#main [data-n="${i+1}"]`).getBoundingClientRect();return{i,x:e.left+e.width/2,y:e.top}}).sort((a,b)=>a.x-b.x);
+ const half=Math.floor(found.length/2);
+ [found.slice(0,half),found.slice(half)].forEach((side,s)=>side.sort((a,b)=>a.y-b.y).forEach((t,row)=>{const n=document.getElementById('n'+(t.i+1)),num=s*half+row+1;
+  spots[t.i]=[s?1020:0,row?470:200];n.style.left=spots[t.i][0]+'px';n.style.top=spots[t.i][1]+'px';n.firstChild.textContent=`${num}. ${cfg.notes[t.i][0]}`}));
+ stage.querySelector('.lines').innerHTML=cfg.notes.map((_,i)=>{const t=stage.querySelector(`#main [data-n="${i+1}"]`);if(!t)return'';
+  const r=t.getBoundingClientRect(),n=document.getElementById('n'+(i+1)).getBoundingClientRect(),left=spots[i][0]==0;
+  const x1=(left?n.right:n.left)-o.left,y1=n.top-o.top+14,x2=(left?r.left-4:r.right+4)-o.left,y2=r.top-o.top+Math.min(r.height/2,30);
+  return `<path d="M${x1} ${y1} Q${(x1+x2)/2} ${y1-24} ${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="#1d3f8f"/>`}).join('')}
+function size(){const f=document.getElementById('fit'),k=Math.min(1,f.clientWidth/1200);arrows();stage.style.transform=`scale(${k})`;f.style.height=H*k+'px';
+ if(parent!==window)parent.postMessage({flowHeight:Math.ceil(H*k)},'*');else document.body.style.overflow='auto'}
+addEventListener('resize',size);addEventListener('message',e=>{if(e.data==='size')size()});size();document.fonts.ready.then(size);
+</script>
+</body>
+</html>
