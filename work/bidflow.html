@@ -235,49 +235,15 @@
   </section>
 
   <section class="case-block">
-    <p class="beat">Design decisions</p>
-    <h2>Three decisions that shaped the product</h2>
-    <p>Three design challenges shaped how tender analysis became something a bid manager could trust and act on.</p>
-  </section>
-
-  <section class="case-block">
-    <p class="beat">Decision 01</p>
-    <h2>Making AI uncertainty visible</h2>
-    <dl class="decision">
-      <div><dt>The problem</dt><dd>Tender documents didn't follow a single consistent template. Variations in structure and formatting meant the AI could miss information or extract it incorrectly.</dd></div>
-      <div><dt>The design response</dt><dd>I introduced AI confidence scores to communicate the system's confidence in its extracted information.</dd></div>
-      <div><dt>The trade-off</dt><dd>Confidence indicators could help users identify information that deserved closer attention, but they could not guarantee that an extraction was correct. The interface still needed to support verification.</dd></div>
-    </dl>
-    <figure class="shot">
-      <img src="img/bidflow-confidence.png" alt="BidFlow requirements review screen. A requirement is flagged with low confidence and a warning that two clauses give different closing dates" loading="lazy">
-      <figcaption>Extracted requirements carry a confidence level, and uncertain ones explain why. Here two clauses disagree on the closing date. (Prototype recreation with fictional tender data.)</figcaption>
-    </figure>
-  </section>
-  <section class="case-block">
-    <p class="beat">Decision 02</p>
-    <h2>Keeping the original tender within reach</h2>
-    <dl class="decision">
-      <div><dt>The problem</dt><dd>Even when the AI produced a useful analysis, bid managers still needed to check whether the information matched the original document.</dd></div>
-      <div><dt>The design response</dt><dd>I designed a quick-access panel to make the analysis accessible alongside the source document, supporting a verification workflow without requiring users to rely solely on the AI's interpretation.</dd></div>
-      <div><dt>The trade-off</dt><dd>Presenting the analysis more conveniently could reduce the effort of switching between views, but it did not remove the need for users to review the source.</dd></div>
-    </dl>
-    <figure class="shot grid-shots">
-<img src="img/bidflow-source-panel.png" alt="BidFlow tender document beside the extracted requirements, with the source clause for the selected requirement highlighted" loading="lazy"><img src="img/bidflow-register.jpg" alt="BidFlow Register opportunity screen with Open bid document and Register with AI actions" loading="lazy">
-      <figcaption>The source document sits beside the analysis, and selecting a requirement highlights its clause (prototype recreation, fictional data). Right: where analysis starts, with “Register with AI” beside “Open bid document”.</figcaption>
-    </figure>
-  </section>
-  <section class="case-block">
-    <p class="beat">Decision 03</p>
-    <h2>Extending analysis into bid execution</h2>
-    <dl class="decision">
-      <div><dt>The problem</dt><dd>Understanding a tender was only the beginning. Bid managers still had to identify missing documents, source existing ones, assign work and prepare new materials before the deadline.</dd></div>
-      <div><dt>The design response</dt><dd>The product extended into document requirements, checklists, task management and timeline-related workflows, so the analysis led directly into the work of preparing the bid.</dd></div>
-      <div><dt>The trade-off</dt><dd>A richer workflow could support more of the bid-preparation process, but it also introduced more information and coordination to manage. The design needed to make the next actions clear without overwhelming the user.</dd></div>
-    </dl>
-    <figure class="shot grid-shots">
-      <img src="img/bidflow-dashboard.jpg" alt="BidFlow Opportunities dashboard with stage tracker and deadline countdown" loading="lazy"><img src="img/bidflow-checklist.jpg" alt="BidFlow checklist creator with categorized tasks, assignees, due dates and linked files" loading="lazy">
-      <figcaption>The Opportunities dashboard tracks each bid's stage and deadline; the checklist creator turns requirements into categorized, assignable tasks with a due date and linked file. (Client details anonymized.)</figcaption>
-    </figure>
+    <p class="beat">Design solution</p>
+    <p class="lc-n">01</p>
+    <h2>Identifying opportunities</h2>
+    <div class="flow-head"><h3>The idea we parked: available opportunities in one place</h3><p>The first concept pulled tenders from several portals into the Opportunities page. API integrations were not fully feasible for the MVP, so it was deprioritised.</p></div>
+    <iframe class="flow-frame" src="bidflow-flows/discover.html" title="Concept screen listing all available opportunities from several portals, deprioritised for the MVP" loading="lazy"></iframe>
+    <div class="flow-head"><h3>What we designed instead: registering a tender with AI</h3><p>A clickable walkthrough. The bid manager uploads the tender, checks what AI filled in against the original document, and sends it for approval. Press Play, or step through with Next.</p></div>
+    <iframe class="flow-frame" src="bidflow-flows/index.html" title="Animated walkthrough of registering an opportunity with AI" loading="lazy"></iframe>
+    <div class="flow-head"><h3>Why it is designed this way</h3><p>The fallback ways to add a tender, the decisions on the AI review screen, and the layout options explored before choosing it.</p></div>
+    <iframe class="flow-frame" src="bidflow-flows/annotated.html" title="Annotated design decisions for Register with AI, with the layouts explored" loading="lazy"></iframe>
   </section>
 
   <section class="case-block">
@@ -426,5 +392,12 @@
     links.forEach(function (l) { spy.observe(l.sec); });
   }
 })();
+</script>
+<script>
+addEventListener('message', function (e) {
+  if (!e.data || !e.data.flowHeight) return;
+  document.querySelectorAll('.flow-frame').forEach(function (f) { if (f.contentWindow === e.source) f.style.height = e.data.flowHeight + 'px'; });
+});
+document.querySelectorAll('.flow-frame').forEach(function (f) { f.addEventListener('load', function () { f.contentWindow.postMessage('size', '*'); }); });
 </script>
 </body></html>

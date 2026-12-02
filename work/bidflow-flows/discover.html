@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidflow: all opportunities concept</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans","Segoe UI",sans-serif;color:#3b3b3d;overflow:hidden}
+#fit{position:relative;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1200px;height:890px;transform-origin:0 0}
+h2{position:absolute;left:0;top:0;font:400 40px/1.1 "Instrument Serif",Georgia,serif}
+.badge{position:absolute;left:0;top:8px;padding:8px 14px;border:1px solid #d9b441;background:#fff4cc;color:#5c4700;border-radius:999px;font-size:15px;font-weight:700}
+.screen{position:absolute;left:0;top:72px;width:960px;height:688px;background:#fff;border:1px solid #e4e4ee;border-radius:14px;box-shadow:0 10px 30px rgba(40,30,80,.08);overflow:hidden}
+.rail{position:absolute;left:0;top:0;bottom:0;width:56px;border-right:1px solid #e4e4ee;display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:14px}
+.rail svg{width:30px;height:30px;padding:6px;border-radius:6px;fill:none;stroke:#5c5b63;stroke-width:1.6}
+.rail svg.on{stroke:#6633f5;background:#f1ecfe}
+.rail .mark{padding:0;margin-bottom:20px;stroke:none}
+.top{position:absolute;left:56px;right:0;top:0;height:58px;border-bottom:1px solid #e4e4ee}
+.top span{position:absolute;left:20px;top:12px;width:270px;height:34px;line-height:32px;border:1px solid #e4e4ee;background:#fafafb;border-radius:8px;padding:0 14px;font-size:13px;color:#77757f}
+.top i{position:absolute;right:18px;top:14px;width:30px;height:30px;border-radius:50%;background:#6633f5;color:#fff;display:grid;place-items:center;font:700 11px "DM Sans",sans-serif}
+.body{position:absolute;left:76px;right:20px;top:78px}
+h3{font-size:22px;font-weight:600;line-height:1.2}
+.filters{display:flex;align-items:center;gap:10px;margin:12px 0}
+.filters span{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 12px;border:1px solid #e4e4ee;border-radius:8px;font-size:13px;line-height:1;white-space:nowrap}
+.filters span.find{flex:1;color:#77757f;background:#fafafb}
+.filters i{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.good{color:#1d7a3a}.maybe{color:#8a5a00}.skip{color:#a8431f}
+.note{position:absolute;left:992px;width:208px;font:500 22px/1.12 "Caveat","Segoe Print",cursive;color:#1d3f8f}
+.note b{display:block;font-size:26px}
+.foot{position:absolute;left:0;top:780px;width:960px;font-size:19px;line-height:1.5}
+svg.lines{position:absolute;left:0;top:0;fill:none;stroke:#1d3f8f;stroke-width:1.6;stroke-linecap:round;pointer-events:none}
+.link{position:absolute;right:0;top:4px;color:#6633f5;font-weight:500;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}
+.stat{height:68px;border:1px solid #e4e4ee;border-radius:8px;background:linear-gradient(135deg,#fff,#f7f4fe);padding:6px 10px;font-size:11px;white-space:nowrap;color:#77757f}
+.stat strong{display:block;font-size:24px;color:#3b3b3d;line-height:1.35}
+.stat:first-child{border:1.5px solid #6633f5;border-top-width:3px;color:#6633f5}.stat:first-child strong{color:#6633f5}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tender{height:206px;border:1px solid #e4e4ee;border-radius:12px;padding:12px;display:flex;flex-direction:column;font-size:12px}
+.tender b{font-size:13.5px;line-height:1.3;color:#1c0f4d}
+.tender small{display:block;color:#77757f;font-size:11px;margin-top:2px;line-height:1.35}
+.facts{display:flex;justify-content:space-between;margin:6px 0;padding:5px 0;border-block:1px solid #eeedf3}
+.match strong{font-size:14px;margin-right:6px}.match em{font-style:normal;font-weight:700}
+.acts{display:flex;gap:8px;margin-top:auto}
+.acts span{flex:1;height:28px;line-height:26px;text-align:center;border:1px solid #e4e4ee;border-radius:7px;font-weight:500;color:#55535c}
+.acts span.yes{background:#6633f5;border-color:#6633f5;color:#fff}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+ <span class="badge">Concept · Deprioritised for MVP</span>
+ <div class="screen">
+  <nav class="rail" id="rail"></nav>
+  <div class="top"><span>Search</span><i>AK</i></div>
+  <div class="body">
+   <h3>Opportunities</h3><span class="link">+ Register new opportunity</span>
+   <div class="stats"><div class="stat">Available<strong>5</strong></div><div class="stat">Active<strong>0</strong></div><div class="stat">Submitted<strong>0</strong></div><div class="stat">Pending for approval<strong>0</strong></div><div class="stat">Drafts<strong>0</strong></div><div class="stat">Rejected<strong>0</strong></div></div>
+   <div class="filters"><span class="find">Search for description or bid number</span><span>Account<i></i></span><span>Location<i></i></span><span>People<i></i></span><span>Value ↓↑</span><span>Due date ↓↑</span></div>
+   <div id="list" class="cards"></div>
+  </div>
+ </div>
+ <div class="note" style="top:96px"><b>A new opportunity type</b>"Available" sits with the other statuses. Selecting it shows tenders pulled in from portals through APIs.</div>
+ <div class="note" style="top:300px"><b>Bid or skip?</b>A match rate with the reason, so the team can judge it, not just trust a score.</div>
+ <div class="note" style="top:520px"><b>Decide on the card</b>Interested keeps it moving, Not interested clears it from the list.</div>
+ <svg class="lines" width="1200" height="890" viewBox="0 0 1200 890" aria-hidden="true"></svg>
+ <p class="foot"><b>Why it was deprioritised:</b> API integrations with the portals were not fully feasible for the MVP due to engineering constraints. We shipped ways to bring tenders in directly instead: AI extraction from an uploaded document, with copy-paste and manual entry as fallbacks.</p>
+</div></div>
+<script>
+const icons=['M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z','M4 3h16v18H4zM8 8h8M8 12h8M8 16h8','M3 6h6l2 2h10v11H3z','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-8 14-8 14 0','M4 5h16v16H4zM4 10h16M9 3v4M15 3v4','M12 3l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z'];
+document.getElementById('rail').innerHTML='<svg class="mark" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#6633f5"/><path d="M7 10h9a4 4 0 0 1 0 8h-4M14.5 14.5 11 18l3.5 3.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg>'+icons.map((d,i)=>`<svg class="${i==1?'on':''}" viewBox="0 0 24 24"><path d="${d}"/></svg>`).join('');
+const items=[
+ ['Manning of enquiry offices at 21 stations','North Eastern Railway · Varanasi · IREPS','Rs. 11.25 Cr','Not listed',86,'good','Bid','Manpower services fit our past work. Check the experience criteria.'],
+ ['Facility management for district offices','Sample buyer · Pune · GeM','Rs. 2.40 Cr','18 Dec',78,'good','Bid','Similar orders completed and turnover requirement met.'],
+ ['Data entry operators for two years','Sample buyer · Jabalpur · CPPP','Rs. 1.68 Cr','22 Dec',61,'maybe','Review','Right service, but we have no team in this region.'],
+ ['Air conditioning duct cleaning','Sample buyer · Mumbai · IREPS','Rs. 48 L','29 Dec',28,'skip','Skip','Specialised work outside our services.'],
+ ['Ticketing and customer service staff','Sample buyer · Mumbai · GeM','Rs. 40.21 Cr','5 Jan',44,'skip','Skip','Turnover requirement is above what we can show.']];
+document.getElementById('list').innerHTML=items.map(([w,b,v,c,m,k,verdict,why])=>`<div class="tender"><b>${w}</b><small>${b}</small><div class="facts"><span>${v}</span><span>Closes: ${c}</span></div><div class="match"><strong class="${k}">${m}% match</strong><em class="${k}">${verdict}</em><small>${why}</small></div><div class="acts"><span class="yes">Interested</span><span>Not interested</span></div></div>`).join('');
+// Arrows: note to portal filter, note to first match reason, note to an "Interested" action.
+document.querySelector('.lines').innerHTML=['M988 112 Q600 40 190 196','M988 316 Q970 330 945 420','M988 536 Q970 520 945 505'].map(d=>`<path d="${d}"/>`).join('');
+function size(){const f=document.getElementById('fit'),k=Math.min(1,f.clientWidth/1200);document.getElementById('stage').style.transform=`scale(${k})`;f.style.height=890*k+'px';
+ if(parent!==window)parent.postMessage({flowHeight:Math.ceil(890*k)},'*');else document.body.style.overflow='auto'}
+addEventListener('resize',size);addEventListener('message',e=>{if(e.data==='size')size()});size();
+</script>
+</body>
+</html>

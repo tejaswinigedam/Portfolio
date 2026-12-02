@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidflow: Register with AI, annotated</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Serif&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans","Segoe UI",sans-serif;color:#2c2b33;overflow:hidden}
+#fit{position:relative;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1200px;height:2860px;transform-origin:0 0}
+.abs{position:absolute}
+.note{position:absolute;font:500 23px/1.12 "Caveat","Segoe Print",cursive;color:#1d3f8f}
+.note b{display:block;font-size:27px;font-weight:700}
+.screen{position:absolute;background:#fff;border:1px solid #e2e1ea;border-radius:14px;box-shadow:0 10px 30px rgba(40,30,80,.08);overflow:hidden}
+.rail{position:absolute;left:0;top:0;bottom:0;width:150px;background:#fff;border-right:1px solid #e2e1ea;padding:18px 12px;font-size:12px}
+.rail h4{font-size:14px;margin-bottom:16px}
+.rail p{display:flex;align-items:center;gap:8px;height:34px}
+.rail i{width:19px;height:19px;border-radius:50%;background:#ddd5fd;color:#6633f5;font-style:normal;font-size:10px;display:grid;place-items:center}
+.rail .on{font-weight:700}.rail .on i{background:#6633f5;color:#fff}.rail .ok i{background:#d9f7df;color:#1d8a3a}
+.btn{position:absolute;top:16px;height:32px;line-height:30px;border:1px solid #e2e1ea;border-radius:7px;padding:0 12px;font-size:12px;background:#fff}
+.field{position:absolute;width:160px;font-size:11px;color:#77757f}
+.field div{margin-top:4px;height:30px;border:1px solid #d6d6dc;background:#fafafa;border-radius:6px;padding:6px 8px;color:#2c2b33;font-size:12px;white-space:nowrap;overflow:hidden}
+.field small{display:block;margin-top:3px}
+.tag{display:inline-block;min-width:17px;margin-right:5px;text-align:center;background:#ffeeb0;border:1px solid #d9b441;border-radius:4px;color:#5c4700;font:700 10px/15px "DM Sans",sans-serif;font-style:normal}
+.hl{position:absolute;background:rgba(255,208,40,.28);border:1.5px solid #d9b441}
+.hl .tag{position:absolute;left:-23px;top:-2px}
+svg.lines{position:absolute;left:0;top:0;pointer-events:none;fill:none;stroke:#1d3f8f;stroke-width:1.6;stroke-linecap:round}
+.num{display:inline-grid;place-items:center;width:17px;height:17px;margin-right:5px;border-radius:50%;background:#6633f5;color:#fff;font:700 10px "DM Sans",sans-serif;font-style:normal}
+.num.abs{position:absolute}
+.pop{background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.25);font-size:14px}.pop p{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:14px 0;font-size:12px}.pop p span{color:#77757f}
+.no{color:#a8431f}.yes{color:#1d7a3a}
+.title{font:400 40px/1.1 "Instrument Serif",Georgia,serif}
+.plain{position:absolute;font-size:19px;line-height:1.45;color:#4a4953}.plain b{display:block;margin-bottom:4px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.opt{position:absolute;top:80px;width:216px;height:120px;border:1px solid #e4e4ee;border-radius:12px;padding:16px;font-size:13px;color:#77757f}.opt b{display:block;margin-bottom:6px;font-size:14px;color:#1c0f4d}.opt.sel{border-color:#6633f5;background:#f7f4fe}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+ <p class="abs title" style="left:0;top:0">Why there are three ways to add a tender</p>
+ <div class="screen" style="left:230px;top:76px;width:740px;height:230px;padding:28px 30px">
+  <b style="font-size:18px;color:#1c0f4d">How do you want to add this tender?</b>
+  <div class="opt sel" style="left:30px"><b>Register with AI</b>Upload the tender document and review what AI extracts.</div>
+  <div class="opt" style="left:262px"><b>Copy and paste</b>Keep the tender open beside the form.</div>
+  <div class="opt" style="left:494px"><b>Enter manually</b>Fill in the details step by step.</div>
+ </div>
+ <svg class="lines" width="1200" height="400" viewBox="0 0 1200 400" aria-hidden="true"><path d="M300 350 Q270 310 330 262"/><path d="M590 350 Q570 310 600 262"/><path d="M890 350 Q930 310 865 262"/><path d="M322 270 L331 261 L332 274 M592 272 L601 261 L605 274 M874 274 L864 261 L877 262"/></svg>
+ <div class="note" style="left:200px;top:354px;width:230px"><b>Primary path</b>AI reads the tender and fills the form, so the bid manager reviews instead of typing.</div>
+ <div class="note" style="left:485px;top:354px;width:230px"><b>Fallback 1</b>Scans and unusual layouts can trip up extraction. Copying from the open tender keeps work moving.</div>
+ <div class="note" style="left:770px;top:354px;width:230px"><b>Fallback 2</b>No document yet, or only an email or portal notice. Typing the details always works.</div>
+ <div class="abs" style="left:0;top:560px;width:1200px">
+ <p class="abs title" style="left:0;top:0">Register with AI: the decisions behind the screen</p>
+
+ <div class="screen" style="left:230px;top:170px;width:740px;height:480px">
+  <div class="rail"><h4>Register opportunity</h4><p class="ok"><i>✓</i>Buyer details</p><p class="on"><i>2</i>Bid details</p><p><i>3</i>Payment details</p><p><i>4</i>Documents</p><p><i>5</i>Eligibility</p><p><i>6</i>Other details</p><p><i>7</i>Approval</p></div>
+  <div class="abs" style="left:166px;top:16px;font-size:11px;color:#9a82f7">STEP 2<br><b style="font-size:14px;color:#1c0f4d">Bid details</b></div>
+  <div class="abs" style="left:166px;bottom:18px;font-size:12px;color:#1c0f4d">+ Custom field</div><span class="btn" style="left:274px">Back</span><span class="btn" style="left:338px;color:#6633f5">Save draft</span><span class="btn" style="left:437px;background:#6633f5;color:#fff">Next</span>
+  <div class="abs" style="left:150px;right:0;top:64px;border-top:1px solid #e2e1ea"></div>
+  <div class="field" style="left:166px;top:82px"><i class="tag">A</i>Name of work<div>Manning of enquiry offices…</div><small>Source: page 1</small></div>
+  <div class="field" style="left:338px;top:82px"><i class="tag">B</i>Estimated value<div>Rs. 11,24,97,971.56</div><small>Source: page 1</small></div>
+  <div class="field" style="left:166px;top:166px"><i class="tag">C</i>Completion period<div>36 months (1080 days)</div><small>Source: page 1</small></div>
+  <div class="field" style="left:338px;top:166px">Due date<div style="border-color:#a96a00;background:#fff"></div><small style="color:#a96a00">Not found. Add manually</small></div>
+  <div class="abs" style="left:512px;right:0;top:0;bottom:0;border-left:1px solid #e2e1ea;background:#fcfcfd">
+   <b class="abs" style="left:14px;top:22px;font-size:12px">TenderForm.pdf</b><span class="btn" style="right:10px">Close ›</span>
+   <div class="abs" style="left:14px;top:74px;width:200px;height:274px"><img src="tender-p1.jpg" alt="Page 1 of the tender" style="width:200px;border:1px solid #e2e1ea">
+    <span class="hl" style="left:6px;top:122px;width:188px;height:55px"><i class="tag" style="left:-14px">A</i></span>
+    <span class="hl" style="left:116px;top:184px;width:49px;height:7px"><i class="tag" style="left:52px;top:-6px">B</i></span>
+    <span class="hl" style="left:93px;top:199px;width:94px;height:10px"><i class="tag">C</i></span>
+   </div>
+  </div>
+ </div>
+
+ <div class="note" style="left:0;top:180px;width:200px"><b>1. All 7 steps, always</b>You know how long the form is, what is done and where you are.</div>
+ <div class="note" style="left:0;top:420px;width:200px"><b>2. Letters, not numbers</b>Numbers already mean steps. The same letter sits on the field and on its source.</div>
+ <div class="note" style="left:520px;top:62px;width:250px"><b>3. Labels stay visible</b>Filled fields still need names, or a value like "36 months" has no meaning.</div>
+ <div class="note" style="left:995px;top:180px;width:190px"><b>4. The real tender, beside it</b>Check a value without leaving the form or hunting through files.</div>
+ <div class="note" style="left:995px;top:390px;width:190px"><b>5. Highlighter yellow</b>Reads as "marked in a document". Purple stays for actions and progress.</div>
+ <div class="note" style="left:230px;top:680px;width:230px"><b>6. Page under each field</b>The trail still works when the tender is closed.</div>
+ <div class="note" style="left:490px;top:680px;width:230px"><b>7. Never guess</b>A missing date stays empty and says so. A wrong deadline can lose the bid.</div>
+ <div class="note" style="left:750px;top:680px;width:230px"><b>8. Collapsible panel</b>Open it to verify, close it when you need room.</div>
+
+ <div class="note" style="left:0;top:605px;width:205px"><b>9. Custom field</b>Tenders differ. When one asks for something the standard form lacks, add it here instead of losing it in a note.</div>
+ <svg class="lines" width="1200" height="860" viewBox="0 0 1200 860" aria-hidden="true"><path d="M165 620 Q280 585 392 622"/>
+  <path d="M170 262 Q205 285 238 270"/><path d="M185 425 Q300 380 400 262"/>
+  <path d="M640 148 Q640 220 590 250"/>
+  <path d="M1000 232 Q975 235 950 260"/><path d="M1000 410 Q960 385 925 345"/>
+  <path d="M300 680 Q330 520 420 384"/><path d="M570 680 Q610 520 590 400"/><path d="M880 678 Q990 400 950 205"/>
+ </svg>
+
+ <div id="alts"></div></div>
+</div></div>
+<script>
+// Alternative layouts drawn as full screens, same data as the chosen design
+const fields=[['Name of work','Manning of enquiry offices…'],['Estimated value','Rs. 11,24,97,971.56'],['Completion period','36 months (1080 days)'],['Due date','']];
+const rail=`<div class="rail"><h4>Register opportunity</h4>${['Buyer details','Bid details','Payment details','Documents','Eligibility','Other details','Approval'].map((n,i)=>`<p class="${i==0?'ok':i==1?'on':''}"><i>${i==0?'✓':i+1}</i>${n}</p>`).join('')}</div>`;
+const head=x=>`<div class="abs" style="left:${x}px;top:16px;font-size:11px;color:#9a82f7">STEP 2<br><b style="font-size:14px;color:#1c0f4d">Bid details</b></div><div class="abs" style="left:${x-16}px;right:0;top:64px;border-top:1px solid #e2e1ea"></div>`;
+const grid=(x,mark)=>fields.map(([l,v],k)=>`<div class="field" style="left:${x+(k%2)*172}px;top:${82+Math.floor(k/2)*84}px">${mark&&v?`<i class="num">${k+1}</i>`:''}${l}<div>${v}</div></div>`).join('');
+const page=(x,y,w)=>`<img class="abs" src="tender-p1.jpg" alt="" style="left:${x}px;top:${y}px;width:${w}px;border:1px solid #e2e1ea">`;
+const alts=[
+ ['A. Approve everything in one summary',`<div class="abs" style="inset:0;background:#e9e7f1"></div><div class="abs pop" style="left:120px;top:24px;width:500px;height:422px"><b>TenderForm.pdf uploaded. Here is what AI found.</b>${[['Buyer','North Eastern Railway, Commercial'],['Name of work','Manning of enquiry offices…'],['Estimated value','Rs. 11,24,97,971.56'],['EMD','Rs. 7,12,500'],['Documents needed','GST, EPF, ESIC, PAN'],['Eligibility','Experience and turnover'],['Due date','Not found']].map(([l,v])=>`<p style="padding:10px 0"><span>${l}</span>${v}</p>`).join('')}<span class="btn" style="left:20px;top:372px">Edit in form</span><span class="btn" style="right:20px;top:372px;background:#6633f5;color:#fff">Confirm and fill all steps</span></div>`,
+  'Right after upload, one click fills the whole form. It is the fastest route.','You approve values without seeing where they came from, so a wrong one slips through easily.'],
+ ['B. Source on demand',`${rail}${head(166)}${grid(166)}<div class="abs" style="left:166px;top:150px;color:#6633f5;font-size:11px;text-decoration:underline">View source</div><div class="abs pop" style="left:290px;top:90px;width:300px;height:350px"><b>Source · page 1</b>${page(50,48,200)}<span class="hl" style="left:56px;top:170px;width:188px;height:55px"></span></div>`,
+  'The form stays clean and wide.','Every field needs a click, and the pop-up covers the value being compared.']];
+document.getElementById('alts').innerHTML=alts.map(([n,s,good,bad],i)=>{const y=1100+i*560;return `<p class="abs title" style="left:0;top:${y}px">${n.replace(/^([A-Z]). /,"Option $1: ")}</p><div class="screen" style="left:0;top:${y+48}px;width:740px;height:470px">${s}</div><div class="plain" style="left:790px;top:${y+130}px;width:380px"><b class="yes">What worked</b>${good}</div><div class="plain" style="left:790px;top:${y+280}px;width:380px"><b class="no">Why not</b>${bad}</div>`}).join('')
+ +'<p class="abs title" style="left:0;top:930px">Layout options we explored</p><p class="plain" style="left:0;top:988px;width:900px">The question: how should a bid manager check a value that AI filled in against the tender? Options A and B are alternative layouts that were not chosen. The selected design is the annotated screen above.</p>'
+ +`<p class="abs title" style="left:0;top:2240px"><span class="yes">Selected:</span> side by side with lettered sources (the annotated screen above)</p>`;
+const H=2860;
+function size(){const f=document.getElementById('fit'),k=Math.min(1,f.clientWidth/1200);document.getElementById('stage').style.transform=`scale(${k})`;document.getElementById('stage').style.left=(f.clientWidth-1200*k)/2+'px';f.style.height=H*k+'px';
+ if(parent!==window)parent.postMessage({flowHeight:Math.ceil(H*k)},'*');else document.body.style.overflow='auto'}
+addEventListener('resize',size);addEventListener('message',e=>{if(e.data==='size')size()});size();
+</script>
+</body>
+</html>
