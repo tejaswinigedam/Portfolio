@@ -94,6 +94,8 @@ mark{background:none;color:inherit}mark.on{background:#e3dafd}
 .card{left:90px;right:0;top:94px;bottom:0;border-radius:0;box-shadow:none}
 .side{background:#fff;border-right:1px solid var(--line)}
 .split .docpane{background:#fff}
+/* ?embed: screen only, no controls (homepage card and case study hero) */
+.embed .ctl{display:none}.embed #fit{border:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -166,6 +168,8 @@ const manualFlow=[
 ];
 const flows=[[...start(0),...aiFlow,end]];
 const $=id=>document.getElementById(id);
+const embed=new URLSearchParams(location.search).has('embed');
+if(embed)document.body.classList.add('embed');
 let fl=0,s=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,timers=[];
 const cur='<svg id="cur" viewBox="0 0 24 24"><path d="M4 2l16 11h-9l-4 8z" fill="#17181c" stroke="#fff" stroke-width="1.5"/></svg>';
 let pos=[980,760];
@@ -191,6 +195,7 @@ $('prev').onclick=()=>{playing=false;go(-1)};
 $('next').onclick=()=>{playing=false;go(1)};
 $('play').onclick=()=>{playing=!playing;show()};
 function size(){const k=$('fit').clientWidth/1920;$('stage').style.transform=`scale(${k})`;$('fit').style.height=1365*k+'px';
+ if(embed)return;
  if(parent!==window)requestAnimationFrame(()=>parent.postMessage({flowHeight:document.body.scrollHeight},'*'));else document.body.style.overflow='auto'}
 addEventListener('resize',size);addEventListener('message',e=>{if(e.data==='size')size()});size();show();
 </script>

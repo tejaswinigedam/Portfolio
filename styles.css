@@ -1,6 +1,6 @@
 /* ============================================================
-   Tejaswini Gedam â€” portfolio
-   Look: soft and confident â€” baby-pink page, big bold tight
+   Tejaswini Gedam — portfolio
+   Look: soft and confident — baby-pink page, big bold tight
    sans headlines, a rounded nav group with one pink CTA, pink
    as the single accent. Serif italic is kept only for quotes
    and pull-lines. A few functional colors stay for data
@@ -14,9 +14,9 @@
   --ink-soft: #85606e;
   --line: #f6e0e7;
 
-  --accent: #ffc4d7;      /* baby pink â€” marks, hovers, tags */
+  --accent: #ffc4d7;      /* baby pink — marks, hovers, tags */
   --accent-ink: #3d1226;  /* text color when sitting on --accent */
-  --pink: #cf2a66;        /* the pink â€” CTA, key accents */
+  --pink: #cf2a66;        /* the pink — CTA, key accents */
   --pink-deep: #ad1f55;
   --nav-bg: #fce8ef;      /* rounded nav group */
   --blue: #a3245a;        /* utility accent (links, arrows): berry */
@@ -278,7 +278,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 .about-side ul { list-style: none; margin: 0; padding: 0; }
 .about-side li { padding: 12px 0 12px 24px; position: relative; border-bottom: 1px solid var(--line); font-weight: 500; font-size: 15px; }
 .about-side li:last-child { border-bottom: 0; }
-.about-side li::before { content: "â†’"; position: absolute; left: 0; top: 11px; color: var(--blue); font-size: 13px; font-family: var(--mono); }
+.about-side li::before { content: "→"; position: absolute; left: 0; top: 11px; color: var(--blue); font-size: 13px; font-family: var(--mono); }
 
 /* ---------- Approach ---------- */
 .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 8px; background: var(--line); border: 1px solid var(--line); }
@@ -397,13 +397,13 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 
 .ticks { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 12px; }
 .ticks li { position: relative; padding-left: 26px; color: var(--ink-soft); }
-.ticks li::before { content: "â†’"; position: absolute; left: 0; top: 1px; color: var(--blue); font-family: var(--mono); font-weight: 700; }
+.ticks li::before { content: "→"; position: absolute; left: 0; top: 1px; color: var(--blue); font-family: var(--mono); font-weight: 700; }
 
 .role-full { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 16px; }
 .role-full summary { cursor: pointer; color: var(--blue); font-weight: 700; font-size: 13.5px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; list-style: none; }
 .role-full summary::-webkit-details-marker { display: none; }
 .role-full summary::before { content: "+ "; }
-.role-full[open] summary::before { content: "â€“ "; }
+.role-full[open] summary::before { content: "– "; }
 .role-full .ticks { margin-top: 16px; }
 
 .takeaway { font-family: var(--serif); font-style: italic; font-size: clamp(21px, 2.8vw, 26px); line-height: 1.35; font-weight: 400; color: var(--ink); margin: 0 0 18px; }
@@ -465,7 +465,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 .pc li { position: relative; padding-left: 18px; margin-bottom: 5px; color: var(--ink-soft); }
 .pc li:last-child { margin-bottom: 0; }
 .pc.pros li::before { content: "+"; position: absolute; left: 0; color: #1f8f5a; font-weight: 700; font-family: var(--mono); }
-.pc.cons li::before { content: "â€“"; position: absolute; left: 0; color: #b3261e; font-weight: 700; font-family: var(--mono); }
+.pc.cons li::before { content: "–"; position: absolute; left: 0; color: #b3261e; font-weight: 700; font-family: var(--mono); }
 
 .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
 @media (max-width: 720px) { .metric-grid { grid-template-columns: 1fr; } }
@@ -612,7 +612,7 @@ main.case.uniform { max-width: 1020px; }
 }
 .jt summary::-webkit-details-marker { display: none; }
 .jt summary::before { content: "+ "; }
-.jt details[open] summary::before { content: "â€“ "; }
+.jt details[open] summary::before { content: "– "; }
 .jt details .ticks { margin-top: 12px; gap: 8px; font-size: 14px; }
 .jt-out { padding-top: 12px; border-top: 1px solid var(--line); }
 .jt-out span { color: var(--violet); }
@@ -761,7 +761,7 @@ main.case.uniform { max-width: 1020px; }
 .tl-card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
 .tl-flow { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 0; margin: 0 0 14px; font-size: 15px; color: var(--ink-soft); }
 .tl-flow li { display: flex; align-items: baseline; gap: 6px; }
-.tl-flow li + li::before { content: "â†’"; color: var(--blue); font-family: var(--mono); font-weight: 700; margin-right: 8px; }
+.tl-flow li + li::before { content: "→"; color: var(--blue); font-family: var(--mono); font-weight: 700; margin-right: 8px; }
 .tl-flow b { color: var(--ink); font-size: 17px; }
 .tl-warn { color: var(--ink); margin: 0 0 18px; }
 .tl-warn::first-line { font-weight: 600; }
