@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Tejaswini Gedam</title>
+<meta name="description" content="Tejaswini Gedam — Product &amp; UX Designer. I get to the crux of messy problems, generate ideas, prioritize what matters, design and help ship solutions.">
+<link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/space-mono-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-grotesque-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-latin.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html">Tejaswini</a>
+  <nav>
+    <div class="nav-links">
+      <a href="index.html#work">Work</a>
+      <a href="about.html">About</a>
+      <a href="Tejaswini-Gedam-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+    <a class="nav-cta" href="mailto:tejugedam93@gmail.com">Contact</a>
+  </nav>
+</header>
+<style>
+.reel{overflow:hidden;margin:24px 0}
+.reel-track{display:flex;width:max-content;animation:reel 45s linear infinite}
+.reel:hover .reel-track{animation-play-state:paused}
+@keyframes reel{to{transform:translateX(-50%)}}
+.reel figure{margin:0 16px 0 0;overflow:hidden}
+.moments figure{margin:0}
+.reel figure{width:clamp(220px,28vw,340px);aspect-ratio:4/5;position:relative}
+.say{max-width:62ch;font-size:19px;line-height:1.6}
+.stones{list-style:none;margin:32px 0 0;padding:0}
+.stones li{position:relative;width:min(100%,440px);background:#fff;border:1px solid #e4e3df;border-radius:40px 28px 44px 30px;padding:20px 26px;margin-bottom:34px}
+.stones li:nth-child(4n+2),.stones li:nth-child(4n){margin-left:calc((100% - min(100%,440px))/2)}
+.stones li:nth-child(4n+3){margin-left:calc(100% - min(100%,440px))}
+.stones li:not(:last-child)::after{content:"";position:absolute;left:50%;top:100%;height:34px;border-left:2px dashed #9d17a0}
+.stones b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9d17a0}
+.stones h3{margin:6px 0}
+.stones p{margin:0;font-size:15px;line-height:1.5}
+.reel img,.moments img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel img{object-fit:contain}
+.moments{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+@media (prefers-reduced-motion:reduce){.reel{overflow-x:auto}.reel-track{animation:none}}
+.moments{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}
+.moments figure{display:block;aspect-ratio:auto;background:none;border-radius:0}
+.moments img{position:static;height:auto;aspect-ratio:3/2;border-radius:16px;display:block}
+.moments figcaption{margin-top:10px;font-size:14px;color:#6b6b6b}
+@media (max-width:400px){.moments{grid-template-columns:1fr}}
+</style>
+<main>
+  <section class="section">
+    <div class="section-head"><h2>Hi, I’m Tejaswini.</h2></div>
+    <p class="say">I’m a product designer from Mumbai. When I’m not untangling workflows, I’m usually learning something new, meeting people in tech and well outside it, volunteering, hosting, or drawing.</p>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>How I got here</h2></div>
+    <p class="say">I didn’t start out planning to be a designer. I got here one star at a time. Press Run on and come along.</p>
+    <ol class="stones">
+      <li><b>College</b><h3>It started for fun</h3><p>While studying for my B.Sc. in IT, I began playing with graphic design, just because I enjoyed it.</p></li>
+      <li><b>Discovery</b><h3>Then I found UX</h3><p>I came across UX design and realised I could design how things work, not only how they look.</p></li>
+      <li><b>Self-learning</b><h3>I taught myself</h3><p>I started learning on my own. I graduated in 2020 and kept going.</p></li>
+      <li><b>First break</b><h3>My first internship</h3><p>The first chance to try what I’d learnt on real work.</p></li>
+      <li><b>2021</b><h3>Junior UI &amp; UX Designer</h3><p>I joined SkillGigs and designed new and existing features.</p></li>
+      <li><b>2022–2024</b><h3>Growing into senior</h3><p>I moved up to Senior Designer, led design strategy and mentored other designers.</p></li>
+      <li><b>2024–2025</b><h3>Into AI</h3><p>At Awsense.ai, I led UX for an AI platform for complex legal work.</p></li>
+      <li><b>2026</b><h3>Master’s in UX</h3><p>M.Des. in User Experience, focused on AI-driven UX, at OP Jindal. And I’m still learning.</p></li>
+    </ol>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>I also make art</h2></div>
+    <p class="say">Drawing is where I get to play, with no brief and no users to test with. Skies, water, street corners, a chai stall: these are some of my favourites.</p>
+    <div class="reel" aria-label="Artwork showreel"><div class="reel-track" id="reel"></div></div>
+    <p><a href="https://www.instagram.com/tejaswiniagain/" target="_blank" rel="noopener">See more on my Instagram →</a></p>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>I love talking to people</h2></div>
+    <p class="say">I love talking to people. It does a lot for my perspective: every conversation shows me another way of seeing things. It’s also why I volunteer and host.</p>
+    <div class="moments">
+      <figure><img src="images/community/impact-labs-mumbai.webp" alt="Group of five on stage in front of a Claude Impact Labs Mumbai screen"><figcaption>Claude Impact Labs, Mumbai · June 2026</figcaption></figure>
+      <figure><img src="images/community/meetup-evening.webp" alt="Group selfie on a beach at night"><figcaption>An evening with the community</figcaption></figure>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>Out in nature</h2></div>
+    <p class="say">I like to travel and explore nature at its best. Stargazing, running by the beach, and moments like these are where I’m happiest.</p>
+  </section>
+</main>
+<footer class="foot">
+  <div>
+    <h3>Let's talk</h3>
+    <p>Open to product &amp; UX design opportunities.</p>
+    <a class="btn" href="mailto:tejugedam93@gmail.com">tejugedam93@gmail.com</a>
+  </div>
+  <p class="fine">© 2026 Tejaswini Gedam</p>
+</footer>
+<script>
+// Drop photos in as images/art/art-1.jpg … art-8.jpg
+function tile(src, label, alt) {
+  var f = document.createElement('figure'), i = new Image();
+  f.title = label; i.alt = alt; i.onerror = function () { i.remove(); }; i.src = src; f.appendChild(i); return f;
+}
+var reel = document.getElementById('reel');
+[0, 1].forEach(function (copy) {
+  for (var n = 1; n <= 8; n++) { var t = tile('images/art/art-' + n + '.jpg', 'Artwork ' + n, 'Artwork ' + n); if (copy) t.setAttribute('aria-hidden', 'true'); reel.appendChild(t); }
+});
+</script>
+<style>
+.stones{display:none}
+.game{margin-top:24px;border-radius:24px;overflow:hidden;background:#1c0f4d;color:#fff}
+.game canvas{display:block;width:100%;aspect-ratio:2/1;image-rendering:pixelated;cursor:pointer}
+.level{min-height:140px;padding:22px 26px 6px}
+.level b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#ffd166}
+.level h3{margin:6px 0;color:#fff}
+.game .level p{margin:0;color:#e6e1f7}
+.pad{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 26px 24px}
+.pad button{padding:10px 20px;border-radius:999px;border:0;background:#ffd166;color:#1c0f4d;font:700 15px inherit;font-family:inherit;cursor:pointer}
+.pad button:disabled{opacity:.35;cursor:default}
+.pad span{margin-left:auto;font-size:14px;color:#ffd166}
+</style>
+<script>
+(function () {
+  var list = document.querySelector('.stones'), items = [].slice.call(list.children), N = items.length;
+  var g = document.createElement('div'); g.className = 'game'; g.tabIndex = 0;
+  g.innerHTML = '<canvas width="320" height="160" role="img" aria-label="A pixel character running along a beach past each milestone"></canvas><div class="level" aria-live="polite"></div><div class="pad"><button type="button">← Back</button><button type="button">Run on →</button><span></span></div>';
+  list.after(g);
+  var cv = g.querySelector('canvas'), c = cv.getContext('2d'), card = g.querySelector('.level'), btn = g.querySelectorAll('.pad button');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, GAP = 190, at = 0, x = 0, t = 0, dir = 1, best = 0;
+  function R(col, a, b, w, h) { c.fillStyle = col; c.fillRect(Math.round(a), Math.round(b), w, h); }
+  // landmarks, one per milestone: [colour, pixel rows]
+  var art = [
+    ['#f4a261', ['.....#.....','...#####...','.#########.','###########','.#.#.#.#.#.','.#.#.#.#.#.','###########']],
+    ['#ffd166', ['...###...','..#####..','.#######.','.#######.','..#####..','...###...','...#.#...','...###...']],
+    ['#8ecae6', ['.#########.','.#.......#.','.#.##....#.','.#....##.#.','.#.......#.','.#########.','###########']],
+    ['#90be6d', ['..#####..','.#.....#.','.#.....#.','.#.....#.','.#....##.','.#.....#.','.#.....#.','#########']],
+    ['#f28482', ['#######','#.#.#.#','#######','#.#.#.#','#######','#.#.#.#','#######','###.###']],
+    ['#cdb4db', ['....#....','....##...','....###..','....#....','...###...','..#####..','.#######.','#########','#########']],
+    ['#80ffdb', ['....#....','.#######.','.#.....#.','##.#.#.##','.#.....#.','.#.###.#.','.#######.','..#...#..']],
+    ['#ffffff', ['.....#.....','...#####...','.#########.','###########','...#####.#.','...#####.#.','.........##']]
+  ];
+  function sprite(rows, col, px, py, s) { rows.forEach(function (r, j) { for (var i = 0; i < r.length; i++) if (r[i] === '#') R(col, px + i * s, py + j * s, s, s); }); }
+  var star = ['..#..','.###.','#####','.###.','.#.#.'];
+  function sky() { var n = at / (N - 1); ['#2b1a6b','#4b2480','#7b2d8e','#b93a8a','#e8647c','#ffa76b'].forEach(function (col, i) { R(col, 0, i * 18, 320, 18); });
+    c.globalAlpha = n * .55; R('#0b0630', 0, 0, 320, 108); c.globalAlpha = 1; }
+  function draw() {
+    var cam = x - 90; sky();
+    for (var i = 0; i < 40; i++) if ((i + (t >> 4)) % 9) R('#fff', (i * 83) % 320, (i * 29) % 55, 1, 1);
+    for (i = 0; i <= best; i++) { var sx = 14 + i * 34, sy = 12 + (i % 3) * 7; if (i) { c.strokeStyle = '#ffd16688'; c.beginPath(); c.moveTo(sx - 31.5, 14.5 + ((i - 1) % 3) * 7); c.lineTo(sx + 2.5, sy + 2.5); c.stroke(); } sprite(star, '#ffd166', sx, sy, 1); }
+    for (i = -1; i < 14; i++) { var bx = i * 30 - (cam * .2) % 30, k = Math.abs((i + Math.floor(cam * .2 / 30)) * 37) % 28; R('#3d2175', bx, 86 - k, 22, k + 22); for (var w = 90 - k; w < 104; w += 6) { R('#ffd166', bx + 4, w, 2, 2); R('#ff8fab', bx + 13, w, 2, 2); } }
+    R('#2457c5', 0, 106, 320, 22);
+    for (i = 0; i < 18; i++) R('#7fb2ff', ((i * 47 - cam * .5 + t / 3) % 340 + 340) % 340 - 10, 109 + (i * 7) % 17, 9, 1);
+    R('#f2c58b', 0, 128, 320, 32); R('#fff1dc', 0, 128, 320, 2);
+    for (i = 0; i < 40; i++) R('#d9a066', ((i * 53 - cam) % 330 + 330) % 330 - 5, 134 + (i * 11) % 24, 2, 1);
+    for (i = 0; i < N; i++) {
+      var lx = i * GAP - cam; if (lx < -60 || lx > 360) continue;
+      var a = art[i % art.length], s = 3, h = a[1].length * s;
+      R('#00000033', lx + 12, 139, a[1][0].length * s + 4, 3);
+      sprite(a[1], '#1c0f4d', lx + 15, 142 - h, s); sprite(a[1], a[0], lx + 14, 140 - h, s);
+      if (i > best) sprite(star, '#ffd166', lx + 24, 126 - h + Math.sin(t / 10) * 2, 2);
+    }
+    var run = Math.abs(at * GAP - x) > 1, f = run ? (t >> 3) % 2 : 0, y = 122 - (run && f ? 1 : 0), px = 84;
+    c.save(); if (dir < 0) { c.translate(px * 2 + 10, 0); c.scale(-1, 1); }
+    R('#00000033', px, 147, 12, 2);
+    R('#2b1a14', px + 2, y, 8, 5); R('#2b1a14', px - (run ? 2 : 0), y + 2, 4, 8); R('#d99a73', px + 4, y + 3, 6, 6); R('#05040e', px + 8, y + 5, 1, 1);
+    R('#ffffff', px + 2, y + 9, 8, 8); R('#d99a73', px + (f ? 9 : 1), y + 11, 3, 2); R('#9d17a0', px + 2, y + 16, 8, 4);
+    R('#d99a73', px + (f ? 1 : 3), y + 20, 2, 5); R('#d99a73', px + (f ? 9 : 7), y + 20, 2, 5);
+    c.restore();
+  }
+  function info() {
+    card.innerHTML = items[at].innerHTML;
+    g.querySelector('.pad span').textContent = '★ ' + (best + 1) + ' of ' + N + ' stars collected';
+    btn[0].disabled = at === 0; btn[1].textContent = at === N - 1 ? 'Run it again ↺' : 'Run on →';
+  }
+  function go(n) {
+    n = Math.max(0, Math.min(N - 1, n)); if (n === at) return;
+    dir = n > at ? 1 : -1; at = n; if (still) { x = at * GAP; best = Math.max(best, at); } info(); draw();
+  }
+  btn[0].onclick = function () { go(at - 1); };
+  btn[1].onclick = cv.onclick = function () { go(at === N - 1 ? 0 : at + 1); };
+  g.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); } });
+  info(); draw();
+  if (!still) (function loop() {
+    t++; var d = at * GAP - x; x += Math.max(-4, Math.min(4, d));
+    if (Math.abs(d) <= 4 && at > best) { best = at; info(); }
+    draw(); requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body></html>

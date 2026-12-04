@@ -144,3 +144,22 @@ em, i { font-style: normal; }
 .case-block .my-goal p { margin: 10px 0 0; max-width: 60ch; font-size: 21px; line-height: 1.4; }
 .case-block .my-goal p.sub { font-size: 15px; color: var(--ink-soft); }
 .case-block .snap p { font-size: 14.5px; line-height: 1.5; margin: 0; }
+
+/* BidFlow end-to-end user flow */
+.uf, .uf-steps, .uf-key { list-style: none; margin: 0; padding: 0; }
+.uf { margin-top: 20px; }
+.uf-row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; position: relative; margin-bottom: 28px; }
+.uf-row:not(:last-child)::after { content: "\2193"; position: absolute; left: 50%; bottom: -26px; color: var(--pink); font-size: 18px; line-height: 24px; }
+.uf-stage span { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--pink); }
+.uf-stage h3 { font-size: 18px; margin: 4px 0 0; }
+.uf-stage em { display: block; font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); }
+.uf-steps { display: flex; flex-wrap: wrap; gap: 12px 26px; }
+.uf-n { position: relative; display: flex; align-items: center; min-height: 40px; padding: 8px 14px; font-size: 13.5px; line-height: 1.3; border: 1px solid #cfcdd6; border-radius: 10px; background: #fff; }
+.uf-steps .uf-n:not(:last-child)::after { content: "\2192"; position: absolute; right: -20px; color: var(--ink-soft); }
+.uf-n.ai { background: var(--accent); border-color: var(--accent); }
+.uf-n.dec { border: 1.5px dashed var(--pink); border-radius: 999px; }
+.uf-n.end { background: var(--ink); border-color: var(--ink); color: #fff; }
+.uf-key { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.uf-key .uf-n { min-height: 0; padding: 5px 12px; font-size: 12px; }
+.case-block .uf-note { margin: 12px 0 0; font-size: 13px; color: var(--ink-soft); }
+@media (max-width: 640px) { .uf-row { grid-template-columns: 1fr; } }
