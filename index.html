@@ -151,28 +151,7 @@
     </a></div>
   </section>
 
-  <section id="about" class="section about">
-    <div class="section-head"><h2>About</h2></div>
-    <div class="about-grid">
-      <div class="about-copy"><p>I'm a product designer who enjoys untangling messy, high-stakes workflows — tender management, clinical records, grading, healthcare staffing — and turning them into experiences that feel calm and obvious to use.</p><p>Much of my recent work sits at the intersection of AI and human judgment: designing systems where automation genuinely reduces effort while keeping the person informed and in control of the decisions that matter.</p><p>I've taken products from 0→1 as a founding designer and contributed to established teams — moving from research and problem validation through workflows, IA, and high-fidelity UI, working closely with PMs and engineers along the way.</p></div>
-      <aside class="about-side">
-        <h3>What I do</h3>
-        <ul>
-          <li>0→1 product design</li>
-          <li>UX research &amp; workflow mapping</li>
-          <li>Information architecture</li>
-          <li>Designing for AI + human control</li>
-          <li>Wireframes → high-fidelity UI</li>
-          <li>Prototyping &amp; dev collaboration</li>
-        </ul>
-      </aside>
-    </div>
-  </section>
 
-  <section class="section approach">
-    <div class="section-head"><h2>How I think &amp; solve problems</h2></div>
-    <div class="pillars"><div class="pillar"><span class="num">01</span><h3>Understand the real workflow</h3><p>I start with research — users, market, competitors — and map the end-to-end process before touching a screen. The design follows the workflow, not the other way around.</p></div><div class="pillar"><span class="num">02</span><h3>Reduce complexity, not control</h3><p>Especially with AI, I focus on where automation helps versus where the human must stay in charge. Clarity about what's done, pending, and needs attention beats raw feature count.</p></div><div class="pillar"><span class="num">03</span><h3>Structure information for findability</h3><p>In dense, data-heavy products, hierarchy and IA do the heavy lifting. I design so the right information surfaces at the right moment without overwhelming the user.</p></div><div class="pillar"><span class="num">04</span><h3>Ship with the team</h3><p>I iterate closely with product and engineering, pressure-testing designs against technical constraints so what ships stays true to the intent.</p></div></div>
-  </section>
 </main>
 
 <footer class="foot">
@@ -218,7 +197,117 @@
   var sc = document.querySelectorAll('.scene'), us = document.querySelectorAll(".intro .u"), i = 0;
   function show(n) { for (var k = 0; k < sc.length; k++) { sc[k].classList.toggle('on', k === n); us[k].classList.toggle("on", k === n); } }
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  setInterval(function () { i = (i + 1) % sc.length; show(i); }, 5500);
+})();
+</script>
+<style>
+.book{perspective:1600px;display:grid;width:100%}
+.page{grid-area:1/1;display:grid;gap:18px;justify-items:center;align-content:start;padding:28px 20px 20px 44px;border:1px solid #e4e3df;border-radius:6px 18px 18px 6px;background:linear-gradient(90deg,transparent 31px,#f2b8b8 31px 32px,transparent 32px),repeating-linear-gradient(#fff 0 31px,#e6eef8 31px 32px);transform-origin:left center;transition:transform .8s ease,visibility .8s,opacity .8s;backface-visibility:hidden;position:relative}
+.page::before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:12px;background:radial-gradient(circle at 6px 6px,#b9b6c4 5px,transparent 6px) 0 0/12px 30px}
+.page.one{z-index:2}
+.page.turned{transform:rotateY(-110deg);visibility:hidden;opacity:0}
+.page.turned .scene{visibility:hidden}
+.page h3{margin:0;font-size:24px}
+.page ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:0;padding:0}
+.page li{border:1.5px solid #05040e;border-radius:999px;padding:5px 14px;font-size:14px;background:#fff}
+.intro-section .hero-side{background:none;border:0;box-shadow:none;border-radius:0;padding:0}
+.intro-section .hero-side::before,.intro-section .hero-side::after{display:none}
+.page{cursor:pointer;padding-bottom:64px}
+.turn{position:absolute;right:-1px;bottom:-1px;width:48px;height:48px;padding:0;border:0;border-radius:14px 0 16px 0;background:linear-gradient(315deg,#f8f8f6 0 49%,#efe1f8 50%,#d9b3e8 100%);box-shadow:-4px -4px 10px rgba(49,6,50,.18);cursor:pointer;transition:width .25s,height .25s;animation:peek 2.4s ease-in-out 3}
+.page:hover .turn,.turn:focus-visible{width:76px;height:76px}
+@keyframes peek{0%,70%,100%{width:48px;height:48px}85%{width:72px;height:72px}}
+@media (prefers-reduced-motion:reduce){.page,.turn{transition:none;animation:none}}
+</style>
+<script>
+(function () {
+  var side = document.querySelector('.intro-section .hero-side'), book = document.createElement('div'), one = document.createElement('div'), two = document.createElement('div');
+  book.className = 'book'; one.className = 'page one'; two.className = 'page two';
+  ['.scenes', '.intro', '.aside'].forEach(function (s) { one.appendChild(side.querySelector(s)); });
+  two.innerHTML = '<h3>Where I’ve been</h3><p class="intro">Mostly startups, where things move fast and I get to shape products from early on.</p><ul><li>SaaS</li><li>LegalTech</li><li>HRTech</li></ul><p class="intro">3+ years full-time, from junior to senior designer, working on AI, hiring and complex workflows.</p>';
+  one.insertAdjacentHTML('beforeend', '<button type="button" class="turn" aria-label="Turn the page"></button>');
+  two.insertAdjacentHTML('beforeend', '<button type="button" class="turn" aria-label="Turn back"></button>');
+  book.append(one, two); side.appendChild(book);
+  two.inert = true;
+  function flip(open) { one.classList.toggle('turned', open); one.inert = open; two.inert = !open; }
+  one.onclick = function () { flip(true); };
+  two.onclick = function () { flip(false); };
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+<style>
+.book .page,.book .page h3,.book .page p,.book .page li{font-family:Caveat,"Segoe Print",cursive}
+.book .intro{font-size:clamp(25px,2.4vw,30px);line-height:32px;text-align:left}
+.book .aside{font-family:Caveat,"Segoe Print",cursive;font-style:normal;font-size:23px}
+.book .page h3{font-size:34px}
+.book .page li{font-size:21px}
+.book .ch{opacity:0}
+.book .ch.in{opacity:1}
+.book .ch.pen{position:relative}
+.book .ch.pen::after{content:"✎";position:absolute;left:100%;bottom:.15em;color:#05040e;font-size:.9em;transform:scaleX(-1);pointer-events:none}
+.book li{transition:opacity .3s,transform .3s}
+.book li.wait{opacity:0;transform:scale(.6)}
+.book .s1.on .mess{animation-duration:2.5s}
+</style>
+<script>
+(function () {
+  var one = document.querySelector('.page.one'), two = document.querySelector('.page.two');
+  if (!one || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var scenes = one.querySelectorAll('.scene'), marks = one.querySelectorAll('.intro .u');
+  // wrap every letter in a span so it can be "written" one at a time
+  function split(el) {
+    el.setAttribute('aria-label', el.textContent);
+    (function walk(n) {
+      [].slice.call(n.childNodes).forEach(function (k) {
+        if (k.nodeType !== 3) return walk(k);
+        var f = document.createDocumentFragment();
+        k.textContent.split('').forEach(function (ch) { var s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch; f.appendChild(s); });
+        n.replaceChild(f, k);
+      });
+    })(el);
+    return [].slice.call(el.querySelectorAll('.ch'));
+  }
+  var line = split(one.querySelector('.intro')), aside = split(one.querySelector('.aside'));
+  var back = [].map.call(two.querySelectorAll('h3, p'), split), chips = [].slice.call(two.querySelectorAll('li'));
+  var run = { one: 0, two: 0 };
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function write(chars, key, id) {
+    for (var i = 0; i < chars.length; i++) {
+      if (run[key] !== id) return;
+      var c = chars[i]; c.classList.add('in', 'pen');
+      await wait(/[,.]/.test(c.textContent) ? 90 : 15 + Math.random() * 20);
+      c.classList.remove('pen');
+    }
+  }
+  function hide(list) { list.forEach(function (c) { c.classList.remove('in', 'pen'); }); }
+  async function front() {
+    var id = ++run.one, start = 0;
+    hide(line); hide(aside);
+    scenes.forEach(function (s) { s.classList.remove('on'); }); marks.forEach(function (m) { m.classList.remove('on'); });
+    var draw = [1100, 1300, 1500, 1400];
+    for (var p = 0; p < 4; p++) {
+      // write up to the end of this phrase (and its punctuation), then draw it
+      var last = [].slice.call(marks[p].querySelectorAll('.ch')).pop(), end = line.indexOf(last) + 2;
+      await write(line.slice(start, end), 'one', id); start = end;
+      if (run.one !== id) return;
+      scenes.forEach(function (s, k) { s.classList.toggle('on', k === p); }); marks[p].classList.add('on'); scenes[p].getAnimations({ subtree: true }).forEach(function (a) { a.playbackRate = 2.5; });
+      await wait(draw[p]);
+      if (run.one !== id) return;
+    }
+    await write(aside, 'one', id);
+  }
+  async function rear() {
+    var id = ++run.two;
+    back.forEach(hide); chips.forEach(function (c) { c.classList.add('wait'); });
+    await wait(600);
+    await write(back[0], 'two', id); await write(back[1], 'two', id);
+    for (var i = 0; i < chips.length; i++) { if (run.two !== id) return; chips[i].classList.remove('wait'); await wait(220); }
+    await write(back[2], 'two', id);
+  }
+  scenes.forEach(function (s) { s.classList.remove('on'); }); marks.forEach(function (m) { m.classList.remove('on'); });
+  new MutationObserver(function () {
+    if (one.classList.contains('turned')) { run.one++; rear(); } else { run.two++; front(); }
+  }).observe(one, { attributes: true, attributeFilter: ['class'] });
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); front(); } }, { threshold: .4 });
+  io.observe(one);
 })();
 </script>
 </body></html>
